@@ -1,0 +1,86 @@
+/* App.css  (replace your src/App.css with this) */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --ink: #1d2a27;
+  --muted: #64716d;
+  --line: #d9dfdb;
+  --accent: #1f6f5c;
+  --high: #c2402d;
+  --medium: #d89b1d;
+  --low: #5b8fb9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.app { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+
+header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+header h1 { margin: 0; font-size: 1.8rem; }
+header p { margin: 0; color: var(--muted); }
+
+input, textarea, select, button {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.danger { color: var(--high); }
+
+.error {
+  background: #fbe9e6;
+  border: 1px solid var(--high);
+  color: var(--high);
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.form { display: grid; gap: 8px; margin-bottom: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.filters { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.filters .active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 800px) { .board { grid-template-columns: 1fr; } }
+
+.column { background: #e8ece9; border-radius: 8px; padding: 12px; min-height: 120px; }
+.column h2 { margin: 0 0 10px; font-size: 1rem; display: flex; justify-content: space-between; }
+.column h2 span { color: var(--muted); font-weight: 400; }
+.empty { color: var(--muted); font-size: 0.9rem; margin: 0; }
+
+.card {
+  background: var(--surface);
+  border-radius: 6px;
+  border-left: 5px solid var(--medium);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.card.high { border-left-color: var(--high); }
+.card.medium { border-left-color: var(--medium); }
+.card.low { border-left-color: var(--low); }
+.card h3 { margin: 0 0 4px; font-size: 1rem; }
+.card p { margin: 0 0 6px; color: var(--muted); font-size: 0.9rem; }
+.card small { color: var(--muted); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.actions select, .actions button { padding: 4px 8px; font-size: 0.85rem; }
